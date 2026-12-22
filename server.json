@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.memelabs/mcp",
+  "title": "Meme MCP Server — Meme Labs",
+  "description": "Meme MCP server: find meme formats, read each box's job and word limits, render memes and GIFs.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.memelabs.dev/mcp",
+  "repository": {
+    "url": "https://github.com/foundryequity/memelabs-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://www.memelabs.dev/brand/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.memelabs.dev/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional: Bearer <Meme Labs API key> from https://www.memelabs.dev/mcp. Clients that support OAuth sign in instead.",
+          "isSecret": true,
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}

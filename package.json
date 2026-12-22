@@ -1,0 +1,76 @@
+{
+  "name": "memelabs-mcp",
+  "mcpName": "dev.memelabs/mcp",
+  "version": "1.0.0",
+  "description": "Meme MCP Server by Meme Labs: stdio bridge to the hosted Meme Labs MCP server (https://www.memelabs.dev/api/mcp) for Claude, Claude Desktop, Cursor, ChatGPT, Codex, VS Code, Windsurf and n8n. Find meme templates, read box-level caption guidance, render memes and GIFs, and edit images.",
+  "license": "MIT",
+  "author": "Meme Labs Team <support@memelabs.dev>",
+  "homepage": "https://www.memelabs.dev/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/foundryequity/memelabs-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/foundryequity/memelabs-mcp/issues",
+    "email": "support@memelabs.dev"
+  },
+  "keywords": [
+    "meme",
+    "mcp",
+    "meme-mcp",
+    "meme mcp",
+    "model-context-protocol",
+    "modelcontextprotocol",
+    "mcp-server",
+    "claude",
+    "claude-desktop",
+    "claude-code",
+    "cursor",
+    "chatgpt",
+    "codex",
+    "vscode",
+    "windsurf",
+    "n8n",
+    "ai-memes",
+    "meme-generator",
+    "gif"
+  ],
+  "type": "module",
+  "bin": {
+    "memelabs-mcp": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "SKILL.md",
+    "server.json",
+    "glama.json"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/shebang.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  }
+}
