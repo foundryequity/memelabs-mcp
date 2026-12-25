@@ -1,0 +1,62 @@
+{
+  "name": "meme-labs",
+  "displayName": "Meme Labs",
+  "version": "1.0.0",
+  "description": "Make memes and GIFs from Cursor: find the right meme format, read each text box's job and word limits, check captions, and render the finished meme.",
+  "author": {
+    "name": "Meme Labs",
+    "email": "support@memelabs.dev"
+  },
+  "homepage": "https://www.memelabs.dev/mcp",
+  "repository": "https://github.com/foundryequity/memelabs-mcp",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": [
+    "meme",
+    "memes",
+    "gif",
+    "meme-generator",
+    "mcp",
+    "design",
+    "social-media"
+  ],
+  "category": "integrations",
+  "tags": [
+    "meme",
+    "gif",
+    "design",
+    "mcp"
+  ],
+  "mcpServers": "./mcp.json"
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
