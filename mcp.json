@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "meme-labs": {
+      "type": "http",
+      "url": "https://www.memelabs.dev/api/mcp"
+    }
+  }
+}

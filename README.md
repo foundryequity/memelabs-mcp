@@ -96,6 +96,10 @@ Save as `.cursor/mcp.json` in a project, or `~/.cursor/mcp.json` for every proje
 }
 ```
 
+### Cursor plugin
+
+This repository is also the Meme Labs plugin for the Cursor Marketplace. The plugin manifest is `.cursor-plugin/plugin.json`, `mcp.json` points Cursor at the hosted Meme Labs MCP server (`https://www.memelabs.dev/api/mcp`), and `skills/meme-labs/SKILL.md` holds the meme workflow. Installing the plugin connects Cursor to Meme Labs; sign in with your Meme Labs account when Cursor asks. A free account works with a daily render allowance.
+
 ### ChatGPT
 
 ChatGPT connects to remote MCP servers:
