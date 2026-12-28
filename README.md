@@ -1,22 +1,38 @@
-# Meme Labs MCP Server — The Full-Stack Meme & GIF MCP Server for AI Agents
+# Meme Labs MCP Server: The Full-Stack Meme & GIF MCP Server for AI Agents
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-dev.memelabs%2Fmcp-blue.svg)](https://registry.modelcontextprotocol.io/?q=memelabs)
 [![Glama TDQS Grade A](https://glama.ai/mcp/servers/foundryequity/memelabs-mcp/badges/score.svg)](https://glama.ai/mcp/servers/foundryequity/memelabs-mcp)
 [![npm version](https://img.shields.io/npm/v/memelabs-mcp.svg)](https://www.npmjs.com/package/memelabs-mcp)
 
+**This repository and the `memelabs-mcp` npm package provide an MIT-licensed stdio bridge to the hosted `https://www.memelabs.dev/api/mcp` server.** Clients that support remote MCP can connect directly to that hosted Streamable HTTP endpoint, which is the recommended setup.
+
+<p>
+  <a href="https://www.memelabs.dev/mcp"><img src="https://www.memelabs.dev/brand/icon-512.png" alt="Meme Labs logo" height="150"></a>
+  <a href="https://www.memelabs.dev/mcp"><img src="https://www.memelabs.dev/mcp/examples/egret-team-chat-vacation.png" alt="Meme of an egret: Opening the team chat after vacation. Reading only the newest message first." height="150"></a>
+  <a href="https://www.memelabs.dev/mcp"><img src="https://www.memelabs.dev/mcp/examples/monkey-hot-spring-deploy.png" alt="Meme of a monkey in a hot spring: Day off, finally in the hot tub. Checking if the deploy went green." height="150"></a>
+  <a href="https://www.memelabs.dev/mcp"><img src="https://www.memelabs.dev/mcp/examples/surprised-pikachu-phone-dies.png" alt="Surprised Pikachu meme: Skip charging the phone again. Ignore the low battery warning. Phone dies at the gate." height="150"></a>
+</p>
+
+```text
++------------------+     +--------------+     +-------------+     +-------------+
+| search_templates | --> | get_template | --> | check_meme  | --> | render_meme |
++------------------+     +--------------+     +-------------+     +-------------+
+ find a format            read box guidance    check captions      get meme or GIF
+```
+
 Give **Claude, Claude Code, Cursor, ChatGPT, Gemini CLI, Codex, VS Code, Windsurf, and n8n** production meme & animated GIF infrastructure via the live remote Streamable HTTP MCP server at `https://www.memelabs.dev/api/mcp`. No installation is required.
 
-- **5,301 curated templates** (**2,960 still images + 2,341 animated GIFs**) — **53x more** than Imgflip's Free API (100) and **5.8x more** than Memebuilder.ai MCP (900+).
-- **20 purpose-built MCP tools** (18 free craft tools + 2 opt-in Pro AI edit tools: `ai_image_edit` & `edit_gif`), rated **Glama TDQS Grade A (3.9/5.0)**.
+- **5,301 curated templates (2,960 stills + 2,341 animated GIFs)**: **53x more** than Imgflip's Free API (100) and **5.8x more** than Memebuilder.ai MCP (900+).
+- **20 tools** (18 craft + `ai_image_edit` & `edit_gif`; the 18 craft tools are free and the 2 AI edit tools are opt-in Pro), rated **Glama TDQS Grade A (3.9/5.0)**.
 - **Box-by-box AI guidance & QA:** `get_template` returns every text box's role, word limit, voice, and examples; `check_meme` validates fit before rendering.
-- **Free forever plan ($0):** 10 MCP renders/day (vintage 250 still templates) + 5 free Muse Ember memes on web. **Pro Annual: $8.25/mo ($99/yr, 3-day free trial)** or **Pro Monthly: $19.95/mo** (400 MCP renders/day, full 5,301 templates + 2,341 GIFs, no watermarks, AI editing).
+- **Free forever plan ($0):** 10 MCP renders/day (vintage 250 still templates) + 5 free Muse Ember memes on web. **Pro Annual: $8.25/mo ($99/yr, 3-day free trial)** or **Pro Monthly: $19.95/mo** (400 MCP renders/day, full catalog of 5,301 curated templates (2,960 stills + 2,341 animated GIFs), no watermarks, AI editing).
 
 ## Why Meme Labs Beats Other Meme MCP Servers
 
 | Feature | **Meme Labs MCP** | **Memebuilder.ai MCP** | **Supermeme.ai MCP** | **Imgflip Wrappers (`meme-mcp`)** | **Memeboat MCP** |
 |---|---|---|---|---|---|
-| **Curated Templates** | **5,301** (2,960 stills + 2,341 GIFs) | 900+ (stills only) | Static library | 100 popular (Free `/get_memes`) | 30,000+ (no box word limits) |
+| **Curated Templates** | **5,301 curated templates (2,960 stills + 2,341 animated GIFs)** | 900+ (stills only) | Static library | 100 popular (Free `/get_memes`) | 30,000+ (no box word limits) |
 | **Animated GIFs in MCP** | **2,341 GIFs + `edit_gif`** | 0 (PNGs only) | 0 | No GIF captioning on Free API | 0 |
 | **MCP Tools** | **20 tools** (Glama Grade A) | 3 tools | 3 tools + 1 prompt | 1 tool (`generateMeme`) | 3 tools |
 | **Box Roles & Word Limits** | **All 5,301 templates** | No | Positions only | None (`box_count` only) | Caption count only |
@@ -25,7 +41,7 @@ Give **Claude, Claude Code, Cursor, ChatGPT, Gemini CLI, Codex, VS Code, Windsur
 | **Free MCP Tier** | **Yes ($0 forever, 10 renders/day)** | Yes (rate-limited) | **No (paid plans only)** | Requires Imgflip password | Yes (IP-limited) |
 | **Paid Annual MCP Value** | **$8.25/mo ($99/yr, 3-day trial · ~12,000/mo)** | $9.99/mo (500/mo) | $6.49/mo (100/mo) · $19.99/mo (2,000/mo) | $11.95/mo Pro Annual; $9.99/mo + fees Premium API | N/A |
 
-## 10-Second Setup (Remote Streamable HTTP — Recommended)
+## 10-Second Setup (Remote Streamable HTTP, Recommended)
 
 **Endpoint:** `https://www.memelabs.dev/api/mcp` (OAuth 2.1 or API key)
 
@@ -65,13 +81,13 @@ Every rendered meme is saved to the user's Meme Labs library, with private downl
 
 The easiest way to connect is the hosted remote endpoint, `https://www.memelabs.dev/api/mcp`. Clients that support remote MCP connect to it directly and sign in with OAuth, so there is nothing to install and no key to copy.
 
-Clients that can only launch local (stdio) servers can use [`mcp-remote`](https://www.npmjs.com/package/mcp-remote), a small published bridge from stdio to remote MCP servers. It signs in with OAuth in your browser, or sends a Meme Labs API key as a bearer token.
+Clients that can only launch local (stdio) servers can run `npx -y memelabs-mcp`, the MIT-licensed bridge published on npm as [`memelabs-mcp`](https://www.npmjs.com/package/memelabs-mcp). It forwards MCP messages to the hosted server and authenticates with your Meme Labs API key in `MEMELABS_API_KEY`.
 
-1. If your client needs an API key, create a free Meme Labs account and a key at https://www.memelabs.dev/mcp-server. Keys start with `dbb_` and are shown once.
+1. If your client needs an API key (required for the stdio bridge), create a free Meme Labs account and a key at https://www.memelabs.dev/mcp-server. Keys start with `dbb_` and are shown once.
 2. Add the server to your MCP client with one of the configs below.
 3. Ask your assistant: *"Make a meme with Meme Labs about my phone dying at 20% in the cold."*
 
-Requirements: Node.js 18 or newer, only if you use `mcp-remote` or run this repo's bridge locally.
+Requirements: Node.js 18 or newer, only if you use `npx -y memelabs-mcp` or run this repo's bridge locally.
 
 ## Client configs
 
@@ -91,28 +107,15 @@ claude mcp add --transport http meme-labs https://www.memelabs.dev/api/mcp --hea
 
 If your Claude Desktop supports custom connectors, open Settings, then Connectors, choose **Add custom connector**, paste `https://www.memelabs.dev/api/mcp`, and sign in to Meme Labs.
 
-Otherwise edit `claude_desktop_config.json` (Settings, then Developer, then Edit Config), then restart Claude Desktop. This uses `mcp-remote` with OAuth sign-in in your browser:
+Otherwise edit `claude_desktop_config.json` (Settings, then Developer, then Edit Config), replace `dbb_your_key_here` with your API key from https://www.memelabs.dev/mcp-server, and restart Claude Desktop. This runs `npx -y memelabs-mcp`, which requires an API key. To sign in with OAuth, use the custom connector above.
 
 ```json
 {
   "mcpServers": {
     "meme-labs": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://www.memelabs.dev/api/mcp"]
-    }
-  }
-}
-```
-
-To use an API key instead of signing in:
-
-```json
-{
-  "mcpServers": {
-    "meme-labs": {
-      "command": "npx",
-      "args": ["-y", "mcp-remote", "https://www.memelabs.dev/api/mcp", "--header", "Authorization: Bearer ${MEME_LABS_KEY}"],
-      "env": { "MEME_LABS_KEY": "dbb_your_key_here" }
+      "args": ["-y", "memelabs-mcp"],
+      "env": { "MEMELABS_API_KEY": "dbb_your_key_here" }
     }
   }
 }
@@ -185,7 +188,7 @@ Add to `~/.codeium/windsurf/mcp_config.json`, then press Refresh:
 }
 ```
 
-If your Windsurf version does not accept `serverUrl`, use the `mcp-remote` config shown under Claude Desktop.
+If your Windsurf version does not accept `serverUrl`, use the `npx -y memelabs-mcp` config shown under Claude Desktop.
 
 ### n8n
 
@@ -206,15 +209,15 @@ Remote (preferred):
 }
 ```
 
-Stdio-only clients, through `mcp-remote`:
+Stdio-only clients, through `npx -y memelabs-mcp`:
 
 ```json
 {
   "mcpServers": {
     "meme-labs": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://www.memelabs.dev/api/mcp", "--header", "Authorization: Bearer ${MEME_LABS_KEY}"],
-      "env": { "MEME_LABS_KEY": "dbb_your_key_here" }
+      "args": ["-y", "memelabs-mcp"],
+      "env": { "MEMELABS_API_KEY": "dbb_your_key_here" }
     }
   }
 }
@@ -224,7 +227,7 @@ Endpoint: `https://www.memelabs.dev/api/mcp` · Transport: Streamable HTTP · Au
 
 ## Using this repo's bridge instead
 
-This repository holds a small MIT stdio bridge that forwards MCP messages to the hosted endpoint with your API key. The remote Streamable HTTP endpoint above stays the recommended setup. For stdio-only clients, the bridge is published on npm as [`memelabs-mcp`](https://www.npmjs.com/package/memelabs-mcp):
+This repository holds a small MIT-licensed stdio bridge that forwards MCP messages to the hosted `https://www.memelabs.dev/api/mcp` server with your API key. The remote Streamable HTTP endpoint above stays the recommended setup. For stdio-only clients, the bridge is published on npm as [`memelabs-mcp`](https://www.npmjs.com/package/memelabs-mcp):
 
 ```json
 {
@@ -279,7 +282,7 @@ If no key is configured, the bridge exits with a message that points to https://
 
 ## Tools
 
-The bridge passes through every tool the hosted server lists. The hosted server lists 20 tools: 18 free craft tools, plus 2 opt-in premium tools (`ai_image_edit` and `edit_gif`).
+The bridge passes through every tool the hosted server lists. The hosted server lists 20 tools (18 craft + `ai_image_edit` & `edit_gif`). The 18 craft tools are free; `ai_image_edit` and `edit_gif` are opt-in premium tools.
 
 | Tool | What it does | Cost |
 |---|---|---|
@@ -316,8 +319,8 @@ Full reference: https://www.memelabs.dev/docs/mcp
 ## Plans
 
 - **Free ($0 forever):** 10 MCP renders/day on 250 vintage stills, with watermarked memes, plus 5 free Muse Ember memes on web.
-- **Pro Monthly ($19.95/mo):** 400 MCP renders/day, no watermarks, the full catalog of 5,301 templates and 2,341 animated GIFs, AI image and GIF editing (`ai_image_edit` and `edit_gif`), custom template uploads, full MCP capabilities, and $30/mo in AI usage.
-- **Pro Annual ($99/yr = $8.25/mo):** Everything in Pro Monthly, including 400 MCP renders/day, the full 5,301 catalog and 2,341 GIFs, and no watermarks, with $200/yr in AI usage and a 3-day free trial (card on file; $99 is charged on day 4 unless canceled).
+- **Pro Monthly ($19.95/mo):** 400 MCP renders/day, no watermarks, the full catalog of 5,301 curated templates (2,960 stills + 2,341 animated GIFs), AI image and GIF editing (`ai_image_edit` and `edit_gif`), custom template uploads, full MCP capabilities, and $30/mo in AI usage.
+- **Pro Annual ($99/yr = $8.25/mo):** Everything in Pro Monthly, including 400 MCP renders/day, the full catalog of 5,301 curated templates (2,960 stills + 2,341 animated GIFs), and no watermarks, with $200/yr in AI usage and a 3-day free trial (card on file; $99 is charged on day 4 unless canceled).
 - **Extra Usage (pay-as-you-go):** Pro members can add pay-as-you-go usage from account billing after signing up.
 
 Want to see it first? Make a meme free at https://www.memelabs.dev/try. Full details: https://www.memelabs.dev/pricing
