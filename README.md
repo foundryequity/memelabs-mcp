@@ -4,6 +4,8 @@
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-dev.memelabs%2Fmcp-blue.svg)](https://registry.modelcontextprotocol.io/?q=memelabs)
 [![Glama TDQS Grade A](https://glama.ai/mcp/servers/foundryequity/memelabs-mcp/badges/score.svg)](https://glama.ai/mcp/servers/foundryequity/memelabs-mcp)
 [![npm version](https://img.shields.io/npm/v/memelabs-mcp.svg)](https://www.npmjs.com/package/memelabs-mcp)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-foundryequity-memelabs-mcp-5b3b8ad5/badge.svg)](https://www.tensorblock.co/mcp/servers/github-foundryequity-memelabs-mcp-5b3b8ad5)
+
 
 **This repository and the `memelabs-mcp` npm package provide an MIT-licensed stdio bridge to the hosted `https://www.memelabs.dev/api/mcp` server.** Clients that support remote MCP can connect directly to that hosted Streamable HTTP endpoint, which is the recommended setup.
 
