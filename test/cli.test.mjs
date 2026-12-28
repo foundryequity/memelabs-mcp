@@ -194,7 +194,7 @@ test("package metadata matches the publishing spec", () => {
     assert.ok(pkg.keywords.includes(k), `missing keyword ${k}`);
   }
   assert.match(readFileSync(join(root, "LICENSE"), "utf8"), /Copyright \(c\) 2026 Meme Labs/);
-  assert.match(readFileSync(join(root, "README.md"), "utf8"), /^# Meme Labs MCP Server — The Full-Stack Meme & GIF MCP Server for AI Agents/);
+  assert.match(readFileSync(join(root, "README.md"), "utf8"), /^# Meme Labs MCP Server: The Full-Stack Meme & GIF MCP Server for AI Agents/);
   assert.deepEqual(JSON.parse(readFileSync(join(root, "glama.json"), "utf8")).maintainers, ["foundryequity"]);
   const sj = JSON.parse(readFileSync(join(root, "server.json"), "utf8"));
   assert.equal(sj.packages?.length, 1, "server.json declares the published npm stdio bridge");
