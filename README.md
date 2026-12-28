@@ -1,31 +1,64 @@
-# Meme MCP Server — Meme Labs
+# Meme Labs MCP Server — The Full-Stack Meme & GIF MCP Server for AI Agents
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-dev.memelabs%2Fmcp-blue.svg)](https://registry.modelcontextprotocol.io/?q=memelabs)
-[![Node.js](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](https://nodejs.org)
-[![foundryequity/memelabs-mcp MCP server](https://glama.ai/mcp/servers/foundryequity/memelabs-mcp/badges/score.svg)](https://glama.ai/mcp/servers/foundryequity/memelabs-mcp)
+[![Glama TDQS Grade A](https://glama.ai/mcp/servers/foundryequity/memelabs-mcp/badges/score.svg)](https://glama.ai/mcp/servers/foundryequity/memelabs-mcp)
 
-**Meme MCP Server** by [Meme Labs](https://www.memelabs.dev/mcp): make memes from Claude, Claude Code, Claude Desktop, Cursor, ChatGPT, Codex, VS Code, Windsurf, n8n, or any MCP client.
+Give **Claude, Claude Code, Cursor, ChatGPT, Gemini CLI, Codex, VS Code, Windsurf, and n8n** production meme & animated GIF infrastructure via the live remote Streamable HTTP MCP server at `https://www.memelabs.dev/api/mcp`. No installation is required.
 
-This package is a small, open-source **stdio to Streamable HTTP bridge**. It lets MCP clients that launch local servers talk to the hosted **Meme Labs MCP server** at `https://www.memelabs.dev/api/mcp`. Your assistant writes the captions. Meme Labs finds the format, tells the model what each text box is for and how many words fit, checks the draft, and renders the finished meme or GIF.
+- **5,301 curated templates** (**2,960 still images + 2,341 animated GIFs**) — **53x more** than Imgflip's Free API (100) and **5.8x more** than Memebuilder.ai MCP (900+).
+- **20 purpose-built MCP tools** (18 free craft tools + 2 opt-in Pro AI edit tools: `ai_image_edit` & `edit_gif`), rated **Glama TDQS Grade A (3.9/5.0)**.
+- **Box-by-box AI guidance & QA:** `get_template` returns every text box's role, word limit, voice, and examples; `check_meme` validates fit before rendering.
+- **Free forever plan ($0):** 10 MCP renders/day (vintage 250 still templates) + 5 free Muse Ember memes on web. **Pro Annual: $8.25/mo ($99/yr, 3-day free trial)** or **Pro Monthly: $19.95/mo** (400 MCP renders/day, full 5,301 templates + 2,341 GIFs, no watermarks, AI editing).
+
+## Why Meme Labs Beats Other Meme MCP Servers
+
+| Feature | **Meme Labs MCP** | **Memebuilder.ai MCP** | **Supermeme.ai MCP** | **Imgflip Wrappers (`meme-mcp`)** | **Memeboat MCP** |
+|---|---|---|---|---|---|
+| **Curated Templates** | **5,301** (2,960 stills + 2,341 GIFs) | 900+ (stills only) | Static library | 100 popular (Free `/get_memes`) | 30,000+ (no box word limits) |
+| **Animated GIFs in MCP** | **2,341 GIFs + `edit_gif`** | 0 (PNGs only) | 0 | No GIF captioning on Free API | 0 |
+| **MCP Tools** | **20 tools** (Glama Grade A) | 3 tools | 3 tools + 1 prompt | 1 tool (`generateMeme`) | 3 tools |
+| **Box Roles & Word Limits** | **All 5,301 templates** | No | Positions only | None (`box_count` only) | Caption count only |
+| **Pre-Render Caption QA** | **Yes (`check_meme`)** | No | No | No | No |
+| **Iterative Editing & AI Edit** | **`edit_meme` + `ai_image_edit` + `edit_gif`** | No | No | No | Basic font/color |
+| **Free MCP Tier** | **Yes ($0 forever, 10 renders/day)** | Yes (rate-limited) | **No (paid plans only)** | Requires Imgflip password | Yes (IP-limited) |
+| **Paid Annual MCP Value** | **$8.25/mo ($99/yr, 3-day trial · ~12,000/mo)** | $9.99/mo (500/mo) | $6.49/mo (100/mo) · $19.99/mo (2,000/mo) | $11.95/mo Pro Annual; $9.99/mo + fees Premium API | N/A |
+
+## 10-Second Setup (Remote Streamable HTTP — Recommended)
+
+**Endpoint:** `https://www.memelabs.dev/api/mcp` (OAuth 2.1 or API key)
+
+- **Claude Code:** `claude mcp add --transport http memelabs https://www.memelabs.dev/api/mcp`
+- **Gemini CLI:** `gemini mcp add --transport http memelabs https://www.memelabs.dev/api/mcp`
+- **Claude Desktop / ChatGPT:** Settings → Connectors → Add custom connector → `https://www.memelabs.dev/api/mcp`
+- **Cursor / Windsurf / VS Code (`mcp.json`):**
+
+```json
+{
+  "mcpServers": {
+    "memelabs": {
+      "url": "https://www.memelabs.dev/api/mcp"
+    }
+  }
+}
+```
+
+> **Client-specific remote config:** The JSON above works for Cursor. VS Code uses a `servers` key in `.vscode/mcp.json`, with `"type": "http"` and the same `url`. Windsurf remote servers use `serverUrl` instead of `url` in `~/.codeium/windsurf/mcp_config.json`.
+
+- **Codex:** Add `[mcp_servers.meme-labs]` with `url = "https://www.memelabs.dev/api/mcp"` to `~/.codex/config.toml`, then run `codex mcp login meme-labs`.
+- **n8n:** In an **MCP Client Tool** node, choose HTTP Streamable and set the URL to `https://www.memelabs.dev/api/mcp`.
+
+## About Meme Labs MCP
+
+Connect your MCP client directly to the hosted **Meme Labs MCP server** at `https://www.memelabs.dev/api/mcp` and sign in with OAuth, or use an API key. Your assistant writes the captions. Meme Labs finds the format, tells the model what each text box is for and how many words fit, checks the draft, and renders the finished meme or GIF.
+
+Every rendered meme is saved to the user's Meme Labs library, with private download links and platform export sizes. The opt-in premium `ai_image_edit` tool always asks for confirmation first.
 
 - **Meme MCP page:** https://www.memelabs.dev/mcp
 - **Setup guide:** https://www.memelabs.dev/docs/mcp
-- **Remote MCP endpoint:** `https://www.memelabs.dev/api/mcp`
 - **API keys:** https://www.memelabs.dev/mcp-server
+- **Compare:** [Meme MCP servers compared](https://www.memelabs.dev/compare/meme-mcp-servers)
 - **Support:** support@memelabs.dev
-
-## Why this Meme MCP server
-
-- **Large template catalog.** 5,300+ meme templates (5,301 templates: 2,960 images and 2,341 GIFs), each with box roles and word limits. Pro plans include the full catalog with GIFs and custom template uploads.
-- **Box-level caption guidance.** `get_template` returns each text box's job, word limits and example captions, so the model writes captions that fit the format instead of guessing.
-- **Caption check before rendering.** `check_meme` checks fit, word limits and repeated printed text before a render is spent.
-- **GIFs.** Animated GIF templates are supported on plans that include the full catalog.
-- **Editing.** `edit_meme` changes text, layout and stickers for free. The opt-in premium `ai_image_edit` tool changes the picture itself with an image model and always asks for confirmation first.
-- **Library.** Every rendered meme is saved to the user's Meme Labs library, with private download links and platform export sizes.
-- **Two ways to connect.** OAuth sign-in for clients that support remote MCP, or an API key sent as a bearer token (this package).
-
-See the side-by-side overview at [Meme MCP servers compared](https://www.memelabs.dev/compare/meme-mcp-servers).
 
 ## Quick start
 
@@ -231,7 +264,7 @@ If no key is configured, the bridge exits with a message that points to https://
 
 ## Tools
 
-The bridge passes through every tool the hosted server lists. The hosted server lists 18 free craft tools, plus 1 opt-in premium tool.
+The bridge passes through every tool the hosted server lists. The hosted server lists 20 tools: 18 free craft tools, plus 2 opt-in premium tools (`ai_image_edit` and `edit_gif`).
 
 | Tool | What it does | Cost |
 |---|---|---|
@@ -254,6 +287,7 @@ The bridge passes through every tool the hosted server lists. The hosted server 
 | `account` | Check plan, usage, limits, scopes and budgets. | Free |
 | `how_to_use` | Read the guide, workflows, limits and error codes. | Free |
 | `ai_image_edit` | Change the picture itself with an image model (opt-in, asks for confirmation). | Premium (Pro) |
+| `edit_gif` | Edit an animated GIF meme by prompt with AI video editing; crisp captions re-drawn on top | Premium (Pro) |
 
 Full reference: https://www.memelabs.dev/docs/mcp
 
@@ -266,10 +300,10 @@ Full reference: https://www.memelabs.dev/docs/mcp
 
 ## Plans
 
-- **Free ($0):** Free MCP access with watermarked memes on the vintage 250 still-image templates, plus 5 free memes using Muse Ember.
-- **Pro Monthly ($19.95/mo):** No watermarks, the full catalog of 5,300+ templates and 2,300+ animated GIFs, AI image editing (`ai_image_edit`), custom template uploads, full MCP capabilities, and $30/mo in AI usage.
-- **Pro Annual ($99/yr):** Everything in Pro Monthly, with $200/yr in AI usage and a 3-day free trial (card on file; $99 is charged on day 4 unless canceled).
-- **Extra usage:** Pro members can add pay-as-you-go usage from account billing after signing up.
+- **Free ($0 forever):** 10 MCP renders/day on 250 vintage stills, with watermarked memes, plus 5 free Muse Ember memes on web.
+- **Pro Monthly ($19.95/mo):** 400 MCP renders/day, no watermarks, the full catalog of 5,301 templates and 2,341 animated GIFs, AI image and GIF editing (`ai_image_edit` and `edit_gif`), custom template uploads, full MCP capabilities, and $30/mo in AI usage.
+- **Pro Annual ($99/yr = $8.25/mo):** Everything in Pro Monthly, including 400 MCP renders/day, the full 5,301 catalog and 2,341 GIFs, and no watermarks, with $200/yr in AI usage and a 3-day free trial (card on file; $99 is charged on day 4 unless canceled).
+- **Extra Usage (pay-as-you-go):** Pro members can add pay-as-you-go usage from account billing after signing up.
 
 Want to see it first? Make a meme free at https://www.memelabs.dev/try. Full details: https://www.memelabs.dev/pricing
 
