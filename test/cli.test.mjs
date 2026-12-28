@@ -197,7 +197,11 @@ test("package metadata matches the publishing spec", () => {
   assert.match(readFileSync(join(root, "README.md"), "utf8"), /^# Meme Labs MCP Server — The Full-Stack Meme & GIF MCP Server for AI Agents/);
   assert.deepEqual(JSON.parse(readFileSync(join(root, "glama.json"), "utf8")).maintainers, ["foundryequity"]);
   const sj = JSON.parse(readFileSync(join(root, "server.json"), "utf8"));
-  assert.equal(sj.packages, undefined, "server.json lists the hosted remote; the npm stdio bridge is documented in the README");
+  assert.equal(sj.packages?.length, 1, "server.json declares the published npm stdio bridge");
+  assert.equal(sj.packages[0].registryType, "npm");
+  assert.equal(sj.packages[0].identifier, "memelabs-mcp");
+  assert.equal(sj.packages[0].version, "1.0.0");
+  assert.equal(sj.packages[0].transport?.type, "stdio");
   assert.equal(sj.remotes[0].url, "https://www.memelabs.dev/api/mcp");
   assert.equal(pkg.publishConfig?.access, "public");
   assert.ok(pkg.files.includes("dist"), "published files include dist");
