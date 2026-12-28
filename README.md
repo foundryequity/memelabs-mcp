@@ -3,6 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-dev.memelabs%2Fmcp-blue.svg)](https://registry.modelcontextprotocol.io/?q=memelabs)
 [![Glama TDQS Grade A](https://glama.ai/mcp/servers/foundryequity/memelabs-mcp/badges/score.svg)](https://glama.ai/mcp/servers/foundryequity/memelabs-mcp)
+[![npm version](https://img.shields.io/npm/v/memelabs-mcp.svg)](https://www.npmjs.com/package/memelabs-mcp)
 
 Give **Claude, Claude Code, Cursor, ChatGPT, Gemini CLI, Codex, VS Code, Windsurf, and n8n** production meme & animated GIF infrastructure via the live remote Streamable HTTP MCP server at `https://www.memelabs.dev/api/mcp`. No installation is required.
 
@@ -223,7 +224,21 @@ Endpoint: `https://www.memelabs.dev/api/mcp` · Transport: Streamable HTTP · Au
 
 ## Using this repo's bridge instead
 
-This repository holds a small MIT stdio bridge that forwards MCP messages to the hosted endpoint with your API key. It is not published on npm. To run it from a local checkout:
+This repository holds a small MIT stdio bridge that forwards MCP messages to the hosted endpoint with your API key. The remote Streamable HTTP endpoint above stays the recommended setup. For stdio-only clients, the bridge is published on npm as [`memelabs-mcp`](https://www.npmjs.com/package/memelabs-mcp):
+
+```json
+{
+  "mcpServers": {
+    "meme-labs": {
+      "command": "npx",
+      "args": ["-y", "memelabs-mcp"],
+      "env": { "MEMELABS_API_KEY": "dbb_your_key_here" }
+    }
+  }
+}
+```
+
+To run it from a local checkout instead:
 
 ```bash
 git clone https://github.com/foundryequity/memelabs-mcp.git
