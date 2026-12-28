@@ -197,15 +197,23 @@ test("package metadata matches the publishing spec", () => {
   assert.match(readFileSync(join(root, "README.md"), "utf8"), /^# Meme Labs MCP Server — The Full-Stack Meme & GIF MCP Server for AI Agents/);
   assert.deepEqual(JSON.parse(readFileSync(join(root, "glama.json"), "utf8")).maintainers, ["foundryequity"]);
   const sj = JSON.parse(readFileSync(join(root, "server.json"), "utf8"));
-  assert.equal(sj.packages, undefined, "no npm package is published, so server.json lists only the remote");
+  assert.equal(sj.packages, undefined, "server.json lists the hosted remote; the npm stdio bridge is documented in the README");
   assert.equal(sj.remotes[0].url, "https://www.memelabs.dev/api/mcp");
+  assert.equal(pkg.publishConfig?.access, "public");
+  assert.ok(pkg.files.includes("dist"), "published files include dist");
 });
 
-test("public docs do not advertise the unpublished npm package", () => {
-  for (const f of ["README.md", "SKILL.md", "server.json", "src/args.ts"]) {
+test("public docs advertise the published npm package and keep remote MCP first", () => {
+  const readme = readFileSync(join(root, "README.md"), "utf8");
+  assert.match(readme, /\[!\[npm version\]\(https:\/\/img\.shields\.io\/npm\/v\/memelabs-mcp\.svg\)\]\(https:\/\/www\.npmjs\.com\/package\/memelabs-mcp\)/);
+  assert.match(readme, /"args":\s*\["-y",\s*"memelabs-mcp"\]/);
+  assert.doesNotMatch(readme, /not published on npm/);
+  const remoteAt = readme.indexOf("## 10-Second Setup (Remote Streamable HTTP");
+  const npxAt = readme.indexOf('"memelabs-mcp"');
+  assert.ok(remoteAt >= 0 && npxAt > remoteAt, "remote Streamable HTTP setup stays ahead of the npx stdio option");
+  assert.match(readme, /https:\/\/www\.memelabs\.dev\/api\/mcp/);
+  for (const f of ["SKILL.md", "server.json", "src/args.ts"]) {
     const text = readFileSync(join(root, f), "utf8");
-    assert.doesNotMatch(text, /npx\s+(-y\s+)?memelabs-mcp/, `${f} mentions npx memelabs-mcp`);
-    assert.doesNotMatch(text, /"args":\s*\["-y",\s*"memelabs-mcp"/, `${f} runs memelabs-mcp from npm`);
-    assert.doesNotMatch(text, /npmjs\.(com|org)\/(package\/)?memelabs-mcp/, `${f} links the npm package`);
+    assert.doesNotMatch(text, /npx\s+(-y\s+)?memelabs-mcp/, `${f} should not switch clients to npx memelabs-mcp`);
   }
 });
