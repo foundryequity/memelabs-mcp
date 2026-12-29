@@ -78,7 +78,7 @@ Codex: add the same server to `~/.codex/config.toml`. Cursor: save the JSON abov
 | Find earlier memes | `list_memes` |
 | Check usage and limits | `account` |
 
-More: https://www.memelabs.dev/docs/mcp · Support: support@memelabs.dev
+More: https://www.memelabs.dev/mcp · Support: support@memelabs.dev
 
 
 
