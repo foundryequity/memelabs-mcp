@@ -4,7 +4,7 @@
 
 export const DEFAULT_ENDPOINT = "https://www.memelabs.dev/api/mcp";
 export const DOCS_URL = "https://www.memelabs.dev/mcp";
-export const SETUP_URL = "https://www.memelabs.dev/docs/mcp";
+export const SETUP_URL = "https://www.memelabs.dev/mcp";
 export const KEYS_URL = "https://www.memelabs.dev/mcp-server";
 
 /** Environment variables read for the API key, in priority order. */
